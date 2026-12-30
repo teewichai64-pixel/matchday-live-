@@ -40,18 +40,21 @@
 
   function toast(msg) {
     const el = $("toast");
+    if (!el) return;
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove("show"), 2000);
   }
   function save() {
-    localStorage.setItem(KEY, JSON.stringify(state));
-    $("save-status-pill").textContent = I18N[state.lang].saved;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    const pill = $("save-status-pill");
+    if (pill) pill.textContent = I18N[state.lang].saved;
   }
   function applyLang() {
-    const d = I18N[state.lang];
-    $("lang-toggle-btn").textContent = state.lang.toUpperCase();
+    const d = I18N[state.lang] || I18N.en;
+    const btn = $("lang-toggle-btn");
+    if (btn) btn.textContent = state.lang.toUpperCase();
     document.querySelectorAll("[data-i18n]").forEach((n) => { if (d[n.dataset.i18n]) n.textContent = d[n.dataset.i18n]; });
   }
   function openModal(title, html, okText, cb) {
@@ -82,8 +85,9 @@
   }
 
   function render() {
-    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.route === route));
     const view = $("view-container");
+    if (!view) return;
+    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.route === route));
     if (route === "squad") {
       view.innerHTML = `<section class="card"><div class="section-head"><h2 class="section-title">Squad (${state.squad.length})</h2><button type="button" class="btn btn-primary btn-sm" id="add-p">+ Sign</button></div><div class="list">${
         state.squad.map((p) => `<div class="list-row"><div><div class="row-title">${esc(p.name)} ${p.xi ? '<span class="tag">XI</span>' : ""}</div><div class="row-sub">${p.pos} • OVR ${p.ovr} • ${money(p.wage)}/wk</div></div><div class="btn-row"><button type="button" class="btn btn-sm" data-xi="${p.id}">${p.xi ? "Bench" : "Start"}</button><button type="button" class="btn btn-sm btn-danger" data-del="${p.id}">×</button></div></div>`).join("")
@@ -123,12 +127,13 @@
     }
   }
 
-  $("bottom-nav").onclick = (e) => { const b = e.target.closest(".nav-btn"); if (b) { route = b.dataset.route; render(); } };
-  $("brand-home-btn").onclick = () => { route = "dashboard"; render(); };
-  $("lang-toggle-btn").onclick = () => { state.lang = state.lang === "en" ? "th" : "en"; save(); applyLang(); render(); };
-  $("modal-close-btn").onclick = closeModal;
-  $("modal-backdrop").onclick = (e) => { if (e.target === $("modal-backdrop")) closeModal(); };
-  $("save-status-pill").textContent = I18N[state.lang].ready;
+  $("bottom-nav")?.addEventListener("click", (e) => { const b = e.target.closest(".nav-btn"); if (b) { route = b.dataset.route; render(); } });
+  $("brand-home-btn")?.addEventListener("click", () => { route = "dashboard"; render(); });
+  $("lang-toggle-btn")?.addEventListener("click", () => { state.lang = state.lang === "en" ? "th" : "en"; save(); applyLang(); render(); });
+  $("modal-close-btn")?.addEventListener("click", closeModal);
+  $("modal-backdrop")?.addEventListener("click", (e) => { if (e.target === $("modal-backdrop")) closeModal(); });
+  const pill = $("save-status-pill");
+  if (pill) pill.textContent = (I18N[state.lang] || I18N.en).ready;
   applyLang();
   render();
 })();
