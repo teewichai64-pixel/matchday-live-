@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090B0A" />
+  <title>MATCHDAY MANAGER V0.1 — Created by Lóco-O</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <div class="brand-block" role="button" tabindex="0" id="brand-home-btn" aria-label="MATCHDAY MANAGER Home">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 3L43 10.5V25.5C43 38.2 34.9 47.8 24 51.5C13.1 47.8 5 38.2 5 25.5V10.5L24 3Z" fill="#090B0A" stroke="#39FF14" stroke-width="2.4" />
+            <path d="M15 34V18L24 28L33 18V34" stroke="#F4F5F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title">MATCHDAY <span>MANAGER</span></span>
+          <span class="brand-sub">OWN THE CLUB. CONTROL THE GAME. • Lóco-O</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="ver-badge">V0.1</span>
+        <button type="button" class="lang-toggle" id="lang-toggle-btn" title="Toggle Language">EN</button>
+      </div>
+    </header>
+
+    <div class="sample-banner" id="sample-banner">
+      <span>SAMPLE DATA • LOCAL SAVE (V0.1)</span>
+      <span id="save-status-pill">READY</span>
+    </div>
+
+    <main id="view-container" class="view-container" tabindex="-1"></main>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-btn active" data-route="dashboard">
+        <span class="nav-icon">◈</span>
+        <span class="nav-label" data-i18n="nav_dashboard">Dashboard</span>
+      </button>
+      <button type="button" class="nav-btn" data-route="squad">
+        <span class="nav-icon">☰</span>
+        <span class="nav-label" data-i18n="nav_squad">Squad</span>
+      </button>
+      <button type="button" class="nav-btn" data-route="matches">
+        <span class="nav-icon">◷</span>
+        <span class="nav-label" data-i18n="nav_matches">Matches</span>
+      </button>
+      <button type="button" class="nav-btn" data-route="finance">
+        <span class="nav-icon">$</span>
+        <span class="nav-label" data-i18n="nav_finance">Finance</span>
+      </button>
+      <button type="button" class="nav-btn" data-route="more">
+        <span class="nav-icon">•••</span>
+        <span class="nav-label" data-i18n="nav_more">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" id="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Confirm</h3>
+        <button type="button" class="icon-close" id="modal-close-btn" aria-label="Close">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
